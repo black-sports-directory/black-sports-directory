@@ -101,7 +101,7 @@ section.block { padding-block: 40px; }
 
 /* Listing slips */
 .slips { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 30px 22px; }
-.slip { position: relative; background: var(--sheet); padding: 24px 20px 18px; box-shadow: 0 1px 0 var(--rule), 2px 6px 14px rgba(40,30,10,.10); display: grid; grid-template-rows: auto auto 1fr auto; gap: 8px; min-width: 0; }
+.slip { position: relative; background: var(--sheet); padding: 24px 20px 18px; box-shadow: 0 1px 0 var(--rule), 2px 6px 14px rgba(40,30,10,.10); display: grid; grid-template-rows: auto auto 1fr auto auto; gap: 8px; min-width: 0; }
 .slip:nth-child(3n+1) { transform: rotate(-.8deg); }
 .slip:nth-child(3n+2) { transform: rotate(.6deg); }
 .slip:nth-child(3n) { transform: rotate(-.3deg); }
@@ -113,9 +113,12 @@ section.block { padding-block: 40px; }
 .slip .links { display: flex; gap: 16px; flex-wrap: wrap; border-top: 1px dashed var(--rule); padding-top: 10px; font-family: var(--type); font-size: .9rem; }
 .slip .links a { text-decoration: underline; text-decoration-color: var(--green); text-decoration-thickness: 2px; text-underline-offset: 3px; }
 .slip .links .none { color: var(--pencil); }
+.slip .tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.slip .tag { font-family: var(--type); font-size: .78rem; text-transform: lowercase; border: 1.5px solid var(--ink); padding: 2px 7px; background: var(--paper); }
+.slip .tag.dc { border-color: var(--green); color: var(--green); text-transform: uppercase; letter-spacing: .05em; transform: rotate(-2deg); }
 
 /* Directory search */
-.search { background: var(--sheet); border: 2px solid var(--ink); padding: 16px; display: grid; grid-template-columns: 2fr repeat(3, 1fr); gap: 12px; margin-bottom: 16px; box-shadow: 4px 4px 0 var(--ink); }
+.search { background: var(--sheet); border: 2px solid var(--ink); padding: 16px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 16px; box-shadow: 4px 4px 0 var(--ink); }
 .search label { display: grid; gap: 2px; min-width: 0; font-family: var(--hand); font-size: 1.3rem; font-weight: 700; line-height: 1.1; }
 .search input, .search select { font: inherit; font-family: var(--body); font-size: 1rem; font-weight: 400; color: var(--ink); background: var(--paper); border: 0; border-bottom: 2px solid var(--ink); border-radius: 0; padding: 8px 6px; width: 100%; min-width: 0; }
 .result-line { display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 28px; }
@@ -284,7 +287,7 @@ footer.site nav { display: flex; gap: 6px 16px; flex-wrap: wrap; font-family: va
       <div class="wrap">
         <div style="display:grid;gap:14px;margin-bottom:26px">
           <h2 style="font-size:clamp(2.2rem,6vw,3.4rem)"><span class="cut k">The directory</span></h2>
-          <p class="lede">Every organisation here is Black-led or exists to get Black people into sport. Filter by sport, place or type to find one near you. Spotted something out of date? <a class="textlink" data-form href="#">Let us know</a>.</p>
+          <p class="lede">Every organisation here is Black-led or exists to get Black people into sport. Filter by sport, place, type, experience level or Disability Confident to find one that fits you. Spotted something out of date? <a class="textlink" data-form href="#">Let us know</a>.</p>
         </div>
         <p class="sticky" id="data-notice" hidden style="margin-bottom:22px"></p>
         <div class="search" role="search">
@@ -292,6 +295,8 @@ footer.site nav { display: flex; gap: 6px 16px; flex-wrap: wrap; font-family: va
           <label for="f-sport">sport<select id="f-sport"></select></label>
           <label for="f-region">where<select id="f-region"></select></label>
           <label for="f-cat">type<select id="f-cat"></select></label>
+          <label for="f-level">experience level<select id="f-level"></select></label>
+          <label for="f-dc">disability confident<select id="f-dc"><option value="">All</option><option value="Yes">Yes only</option></select></label>
         </div>
         <div class="result-line"><span class="typed" id="count" aria-live="polite"></span><button class="linkbtn" id="clear" type="button" hidden>clear filters</button></div>
         <div class="slips" id="list"></div>
@@ -430,11 +435,15 @@ const STORIES = [
 ];
 
 /* ---------- Data ---------- */
-const COLS = ["name","category","sport","region","website","instagram","about"];
+// Column order in the "Website view" tab. Experience level and Disability Confident sit at the end (H and I).
+const COLS = ["name","category","sport","region","website","instagram","about","level","dc"];
+// Experience levels, in the order they appear in the filter. A listing can have several, separated by commas.
+const LEVELS = ["Beginner", "Intermediate", "Advanced", "Elite"];
+const levelsOf = r => r.level.split(/[,;\/]/).map(x => x.trim()).filter(Boolean).map(x => LEVELS.find(l => x.toLowerCase().startsWith(l.toLowerCase())) || x);
 let rows = [];
 let usingSample = true;
 
-function toObj(r) { const o = {}; COLS.forEach((k, i) => o[k] = (r[i] || "").trim()); if (/^to confirm$/i.test(o.region)) o.region = ""; return o; }
+function toObj(r) { const o = {}; COLS.forEach((k, i) => o[k] = (r[i] || "").trim()); if (/^to confirm$/i.test(o.region)) o.region = ""; o.dc = /^y(es)?$/i.test(o.dc) ? "Yes" : /^no?$/i.test(o.dc) ? "No" : ""; return o; }
 
 function parseCSV(text) {
   const out = []; let row = [], cell = "", q = false;
@@ -469,6 +478,12 @@ const uniq = key => [...new Set(rows.map(r => r[key]).filter(Boolean))].sort();
 
 function handle(ig) { const h = ig.replace(/^https?:\/\/(www\.)?instagram\.com\//i, "").replace(/[@/]/g, ""); return h; }
 
+function tags(r) {
+  const t = levelsOf(r).map(l => `<span class="tag">${esc(l)}</span>`);
+  if (r.dc === "Yes") t.push(`<span class="tag dc">Disability Confident</span>`);
+  return t.length ? `<div class="tags">${t.join("")}</div>` : "";
+}
+
 function card(r) {
   const links = [];
   if (r.website) links.push(`<a href="${esc(r.website)}" target="_blank" rel="noopener">website</a>`);
@@ -477,6 +492,7 @@ function card(r) {
     <div class="sport"><span>${esc((r.sport || "Sport").toLowerCase())}</span>${r.region ? `<span class="where">${esc(r.region)}</span>` : ""}</div>
     <h3>${esc(r.name)}</h3>
     <p class="desc">${esc(r.about)}</p>
+    ${tags(r)}
     <div class="links">${links.length ? links.join("") : `<span class="none">${esc(r.category.toLowerCase())}</span>`}</div>
   </article>`;
 }
@@ -488,18 +504,19 @@ function fillSelect(el, label, values) {
 
 function renderDirectory() {
   const q = $("#q").value.trim().toLowerCase();
-  const s = $("#f-sport").value, g = $("#f-region").value, c = $("#f-cat").value;
+  const s = $("#f-sport").value, g = $("#f-region").value, c = $("#f-cat").value, l = $("#f-level").value, d = $("#f-dc").value;
   if (!rows.length) {
     $("#list").innerHTML = `<div class="empty"><p class="hand">listings are on their way…</p><p>We're checking every organisation before it goes live. Run a club or know one? <a class="textlink" href="${esc(CONFIG.formUrl)}" target="_blank" rel="noopener">Tell us about it</a>.</p></div>`;
     $("#count").textContent = ""; $("#clear").hidden = true; return;
   }
   const hits = rows.filter(r =>
     (!s || r.sport === s) && (!g || r.region === g) && (!c || r.category === c) &&
+    (!l || levelsOf(r).includes(l)) && (!d || r.dc === d) &&
     (!q || [r.name, r.sport, r.region, r.category, r.about].join(" ").toLowerCase().includes(q)));
   $("#list").innerHTML = hits.length ? hits.map(card).join("") :
-    `<div class="empty"><p class="hand">nothing matches yet</p><p>Try a wider search, or <a class="textlink" href="${esc(CONFIG.formUrl)}" target="_blank" rel="noopener">tell us about one we're missing</a>.</p></div>`;
+    `<div class="empty"><p class="hand">nothing matches yet</p><p>${l || d ? "We're still asking each organisation about experience levels and Disability Confident, so more will show up soon. " : ""}Try a wider search, or <a class="textlink" href="${esc(CONFIG.formUrl)}" target="_blank" rel="noopener">tell us about one we're missing</a>.</p></div>`;
   $("#count").textContent = `${hits.length} of ${rows.length} organisation${rows.length === 1 ? "" : "s"}`;
-  $("#clear").hidden = !(q || s || g || c);
+  $("#clear").hidden = !(q || s || g || c || l || d);
 }
 
 function renderHome() {
@@ -532,8 +549,10 @@ function route() {
   fillSelect($("#f-sport"), "Sport or service", uniq("sport"));
   fillSelect($("#f-region"), "Region", uniq("region"));
   fillSelect($("#f-cat"), "Type", uniq("category"));
-  ["#q","#f-sport","#f-region","#f-cat"].forEach(id => $(id).addEventListener("input", renderDirectory));
-  $("#clear").addEventListener("click", () => { $("#q").value = ""; ["#f-sport","#f-region","#f-cat"].forEach(id => $(id).value = ""); renderDirectory(); });
+  const extra = [...new Set(rows.flatMap(levelsOf))].filter(x => !LEVELS.includes(x)).sort();
+  fillSelect($("#f-level"), "Experience level", LEVELS.concat(extra));
+  ["#q","#f-sport","#f-region","#f-cat","#f-level","#f-dc"].forEach(id => $(id).addEventListener("input", renderDirectory));
+  $("#clear").addEventListener("click", () => { $("#q").value = ""; ["#f-sport","#f-region","#f-cat","#f-level","#f-dc"].forEach(id => $(id).value = ""); renderDirectory(); });
   if (usingSample) { const n = $("#data-notice"); n.hidden = false; n.textContent = "Preview: these come from the master list and are still being checked with each organisation, so none are live yet."; }
   $("#contact-email").textContent = CONFIG.contactEmail;
   $("#copy-email").addEventListener("click", () => { try { navigator.clipboard.writeText(CONFIG.contactEmail).then(() => $("#copy-email").textContent = "Copied", () => {}); } catch (e) {} });
