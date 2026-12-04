@@ -14,14 +14,14 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Caveat:wght@500;700&family=Libre+Franklin:wght@400;500;600;700&family=Special+Elite&display=swap">
 <style>
-/* Layout: a photocopied community zine. Newsprint paper, three riso inks (red, yellow, green) printed slightly out of register,
+/* Layout: a photocopied community zine. Clean off-white paper, three riso inks (red, yellow, green) printed slightly out of register,
    cut-out headline labels, taped listing slips, a contents page for stories and a cut-out coupon to get listed. One deliberate paper look, no dark theme. */
 :root {
-  --paper: #ecebe3;
-  --sheet: #fbfaf5;
+  --paper: #f6f6f3;
+  --sheet: #ffffff;
   --ink: #1b1a18;
   --pencil: #57534b;
-  --rule: #c9c5b8;
+  --rule: #d4d4cf;
   --red: #e0242f;
   --yellow: #ffc21a;
   --green: #009a55;
@@ -36,7 +36,6 @@
 html { background: var(--paper); }
 body {
   background-color: var(--paper);
-  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .09 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
   color: var(--ink); font-family: var(--body); font-size: 17px; line-height: 1.6; min-height: 100vh;
 }
 body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--paper); }
@@ -93,7 +92,8 @@ nav.main a[aria-current="page"] { background: linear-gradient(transparent 45%, v
 .btn:hover { transform: translate(-1px, -1px); box-shadow: 5px 5px 0 var(--ink); }
 .btn:active { transform: translate(3px, 3px); box-shadow: 1px 1px 0 var(--ink); }
 .btn.y { background: var(--yellow); }
-.textlink { font-family: var(--type); text-decoration: underline; text-decoration-color: var(--red); text-decoration-thickness: 2px; text-underline-offset: 4px; }
+.textlink { font-family: var(--type); text-decoration: none; padding: 0 2px; background: linear-gradient(transparent 58%, var(--yellow) 58%, var(--yellow) 92%, transparent 92%); }
+.textlink:hover { background: var(--yellow); }
 
 section.block { padding-block: 40px; }
 .head { display: flex; justify-content: space-between; align-items: end; gap: 10px 20px; flex-wrap: wrap; margin-bottom: 26px; }
@@ -291,14 +291,14 @@ footer.site nav { display: flex; gap: 6px 16px; flex-wrap: wrap; font-family: va
         </div>
         <p class="sticky" id="data-notice" hidden style="margin-bottom:22px"></p>
         <div class="search" role="search">
-          <label for="q">looking for…<input id="q" type="search" placeholder="swimming, London, hiking…" autocomplete="off"></label>
-          <label for="f-sport">sport<select id="f-sport"></select></label>
-          <label for="f-region">where<select id="f-region"></select></label>
-          <label for="f-cat">type<select id="f-cat"></select></label>
-          <label for="f-level">experience level<select id="f-level"></select></label>
-          <label for="f-dc">disability confident<select id="f-dc"><option value="">All</option><option value="Yes">Yes only</option></select></label>
+          <label for="q">Looking for…<input id="q" type="search" placeholder="swimming, London, hiking…" autocomplete="off"></label>
+          <label for="f-sport">Sport<select id="f-sport"></select></label>
+          <label for="f-region">Where<select id="f-region"></select></label>
+          <label for="f-cat">Type<select id="f-cat"></select></label>
+          <label for="f-level">Experience level<select id="f-level"></select></label>
+          <label for="f-dc">Disability Confident<select id="f-dc"><option value="">All</option><option value="Yes">Yes only</option></select></label>
         </div>
-        <div class="result-line"><span class="typed" id="count" aria-live="polite"></span><button class="linkbtn" id="clear" type="button" hidden>clear filters</button></div>
+        <div class="result-line"><span class="typed" id="count" aria-live="polite"></span><button class="linkbtn" id="clear" type="button" hidden>Clear filters</button></div>
         <div class="slips" id="list"></div>
         <p style="margin-top:34px">Can't find what you're looking for? <a class="textlink" data-form href="#">Suggest an organisation</a>.</p>
       </div>
