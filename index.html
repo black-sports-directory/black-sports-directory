@@ -145,6 +145,11 @@ ol.steps li::before { content: counter(s); font-family: var(--hand); font-weight
 /* Letter */
 .letter { background: var(--sheet); padding: 28px 26px; box-shadow: 2px 6px 14px rgba(40,30,10,.10); display: grid; gap: 14px; transform: rotate(.4deg); }
 .letter .sign { font-family: var(--hand); font-size: 2rem; font-weight: 700; }
+.letter p:not(.typed):not(.sign) { color: var(--ink); }
+.polaroid { margin: 0 0 4px; justify-self: start; background: var(--sheet); padding: 10px 10px 4px; box-shadow: 2px 6px 14px rgba(40,30,10,.16); transform: rotate(-2.5deg); position: relative; }
+.polaroid::before { content: ""; position: absolute; top: -11px; left: 50%; width: 80px; height: 22px; margin-left: -40px; background: var(--tape); transform: rotate(3deg); }
+.polaroid img { display: block; width: 220px; height: 220px; object-fit: cover; }
+.polaroid figcaption { font-family: var(--hand); font-weight: 700; font-size: 1.3rem; text-align: center; padding-top: 2px; }
 
 footer.site { border-top: 2px solid var(--ink); margin-top: 30px; }
 footer.site .wrap { padding-block: 26px 34px; display: flex; flex-wrap: wrap; gap: 14px 30px; justify-content: space-between; align-items: center; }
@@ -343,10 +348,18 @@ footer.site nav { display: flex; gap: 6px 16px; flex-wrap: wrap; font-family: va
           </ul>
         </div>
         <div style="display:grid;gap:26px">
-          <div class="letter">
+          <div class="letter" id="about-me">
             <p class="typed" style="color:var(--pencil)">A letter from the editor</p>
-            <p class="sticky" style="transform:rotate(1deg)">Daniel: add two or three lines here about you and why you started the directory, plus a photo.</p>
-            <p class="sign">— Daniel</p>
+            <!-- Photo: add daniel.jpg to the repo, then remove "hidden" below. -->
+            <figure class="polaroid" hidden>
+              <img src="daniel.jpg" alt="Daniel, founder of Black Sports Directory UK" width="220" height="220" loading="lazy">
+              <figcaption>that's me</figcaption>
+            </figure>
+            <h3 style="font-size:1.5rem">Hi, I'm Daniel.</h3>
+            <p>I started Black Sports Directory UK because finding a Black-led club too often comes down to who you know. There are brilliant running crews, swim groups, gyms and teams out there, but they're spread across Instagram pages and group chats, and they're hard to find if you're new to a sport or new to a city.</p>
+            <p>So this is one place to look. It's free, it's for adults, and we check every listing before it goes live. I'll also be talking to the people who run these organisations, so you can hear how they started and why they keep going.</p>
+            <p>If you run a club, coach a team or just want to get moving, I'd love to hear from you.</p>
+            <p class="sign">— Daniel <span class="typed" style="font-size:.9rem;color:var(--pencil);font-weight:400">founder</span></p>
           </div>
           <div class="coupon">
             <h3 style="font-size:1.4rem">Get in touch</h3>
