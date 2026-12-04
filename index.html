@@ -17,7 +17,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Caveat:wght@500;700&family=Libre+Franklin:wght@400;500;600;700&family=Special+Elite&display=swap">
 <style>
 /* Layout: a photocopied community zine. Clean off-white paper, three riso inks (red, yellow, green) printed slightly out of register,
-   cut-out headline labels, taped listing slips, a contents page for stories and a cut-out coupon to get listed. One deliberate paper look, no dark theme. */
+   cut-out headline labels, taped listing slips and a cut-out coupon to get listed. One deliberate paper look, no dark theme. */
 :root {
   --paper: #f6f6f3;
   --sheet: #ffffff;
@@ -128,12 +128,6 @@ section.block { padding-block: 40px; }
 .empty { grid-column: 1 / -1; background: var(--sheet); border: 2px dashed var(--pencil); padding: 26px; display: grid; gap: 8px; justify-items: start; }
 .sticky { background: var(--yellow); padding: 14px 16px; transform: rotate(-.6deg); box-shadow: 2px 5px 10px rgba(40,30,10,.14); font-family: var(--hand); font-size: 1.35rem; line-height: 1.2; max-width: 560px; }
 
-/* Contents page */
-.contents { list-style: none; margin: 0; padding: 0; border-top: 2px solid var(--ink); }
-.contents li { display: grid; grid-template-columns: 64px 1fr auto; gap: 6px 18px; align-items: baseline; padding: 18px 0; border-bottom: 1px solid var(--rule); }
-.contents .pg { font-family: var(--cut); font-size: 2rem; line-height: 1; color: var(--green); }
-.contents .t { display: grid; gap: 2px; min-width: 0; }
-.contents .t h3 { font-size: 1.3rem; }
 .stamp { font-family: var(--type); font-size: .8rem; text-transform: uppercase; letter-spacing: .08em; color: var(--red); border: 2px solid var(--red); padding: 3px 8px; transform: rotate(-4deg); white-space: nowrap; opacity: .9; }
 
 /* Coupon */
@@ -166,8 +160,6 @@ footer.site nav { display: flex; gap: 6px 16px; flex-wrap: wrap; font-family: va
 }
 @media (max-width: 460px) {
   .search { grid-template-columns: 1fr; }
-  .contents li { grid-template-columns: 46px 1fr; }
-  .contents .stamp { grid-column: 2; justify-self: start; }
 }
 @media (prefers-reduced-motion: no-preference) {
   .view { animation: drop .35s ease-out both; }
@@ -190,7 +182,6 @@ footer.site nav { display: flex; gap: 6px 16px; flex-wrap: wrap; font-family: va
     </a>
     <nav class="main" aria-label="Main">
       <a href="#directory" data-nav="directory">Directory</a>
-      <a href="#stories" data-nav="stories">Stories</a>
       <a href="#get-listed" data-nav="get-listed">Get listed</a>
       <a href="#about" data-nav="about">About</a>
     </nav>
@@ -210,7 +201,6 @@ footer.site nav { display: flex; gap: 6px 16px; flex-wrap: wrap; font-family: va
           <div class="actions">
             <a class="btn y" href="#directory">Search the directory</a>
             <a class="btn" href="#get-listed">Get listed</a>
-            <a class="textlink" href="#stories">Read our stories</a>
           </div>
           <p class="typed" id="stats" style="color:var(--pencil)"></p>
         </div>
@@ -307,21 +297,6 @@ footer.site nav { display: flex; gap: 6px 16px; flex-wrap: wrap; font-family: va
     </section>
   </div>
 
-  <!-- STORIES -->
-  <div class="view" data-view="stories" hidden>
-    <section class="block">
-      <div class="wrap">
-        <div style="display:grid;gap:14px;margin-bottom:28px">
-          <h2 style="font-size:clamp(2.2rem,6vw,3.4rem)"><span class="cut r">Stories</span></h2>
-          <p class="lede">Conversations with the people building Black-led sport in the UK: the founders, coaches and members behind the clubs in this directory. New stories twice a month.</p>
-          <p class="hand" style="color:var(--green)">coming up in the next issue</p>
-        </div>
-        <ol class="contents" id="story-grid"></ol>
-        <p class="sticky" style="margin-top:30px">Got a story to tell? We'd love to hear it. <a data-form href="#">Get in touch</a>.</p>
-      </div>
-    </section>
-  </div>
-
   <!-- GET LISTED -->
   <div class="view" data-view="get-listed" hidden>
     <section class="block">
@@ -393,7 +368,6 @@ footer.site nav { display: flex; gap: 6px 16px; flex-wrap: wrap; font-family: va
     </div>
     <nav aria-label="Footer">
       <a href="#directory">Directory</a>
-      <a href="#stories">Stories</a>
       <a href="#get-listed">Get listed</a>
       <a href="#about">About</a>
     </nav>
@@ -422,15 +396,6 @@ const SAMPLE = [
   ["Swim Dem Crew","Community group","Swimming","London","","","London swimming collective making swimming more accessible to Black people."],
   ["Black Girl Swim Club","Community group","Swimming","","https://blackgirlswim.club/","","Swim club for Black women and girls."],
   ["Run Dem Crew","Community group","Running","London","","","London running crew founded by Charlie Dark."]
-];
-
-/* Interview shortlist (organisations marked "Yes" for interviews). Replace with real stories as they're published. */
-const STORIES = [
-  { org: "The Black Swimming Association", title: "Getting a generation into the water", soon: true },
-  { org: "Black Cyclists Network", title: "Building a pathway from club rides to racing", soon: true },
-  { org: "Black Trail Runners", title: "Why the trails belong to everyone", soon: true },
-  { org: "Black Girls Hike UK", title: "Walking into the outdoors, together", soon: true },
-  { org: "Black Tennis Collective", title: "Opening up British tennis", soon: true }
 ];
 
 /* ---------- Data ---------- */
@@ -525,16 +490,8 @@ function renderHome() {
   $("#stats").textContent = `${rows.length} organisations · ${uniq("sport").length} sports · ${uniq("region").length} places`;
 }
 
-function renderStories() {
-  $("#story-grid").innerHTML = STORIES.map((st, i) => `<li>
-    <span class="pg">${String(4 + i * 4).padStart(2, "0")}</span>
-    <div class="t"><span class="typed" style="color:var(--pencil)">${esc(st.org)}</span><h3>${esc(st.title)}</h3></div>
-    ${st.soon ? `<span class="stamp">coming soon</span>` : ""}
-  </li>`).join("");
-}
-
 /* ---------- Routing ---------- */
-const VIEWS = ["home","directory","stories","get-listed","about"];
+const VIEWS = ["home","directory","get-listed","about"];
 function route() {
   const v = VIEWS.includes(location.hash.slice(1)) ? location.hash.slice(1) : "home";
   document.querySelectorAll("[data-view]").forEach(el => el.hidden = el.dataset.view !== v);
@@ -555,7 +512,7 @@ function route() {
   if (usingSample) { const n = $("#data-notice"); n.hidden = false; n.textContent = "Preview: these come from the master list and are still being checked with each organisation, so none are live yet."; }
   $("#contact-email").textContent = CONFIG.contactEmail;
   $("#copy-email").addEventListener("click", () => { try { navigator.clipboard.writeText(CONFIG.contactEmail).then(() => $("#copy-email").textContent = "Copied", () => {}); } catch (e) {} });
-  renderHome(); renderDirectory(); renderStories();
+  renderHome(); renderDirectory();
   window.addEventListener("hashchange", route); route();
 })();
 </script>
