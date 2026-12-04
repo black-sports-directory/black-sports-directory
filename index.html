@@ -146,10 +146,9 @@ ol.steps li::before { content: counter(s); font-family: var(--hand); font-weight
 .letter { background: var(--sheet); padding: 28px 26px; box-shadow: 2px 6px 14px rgba(40,30,10,.10); display: grid; gap: 14px; transform: rotate(.4deg); }
 .letter .sign { font-family: var(--hand); font-size: 2rem; font-weight: 700; }
 .letter p:not(.typed):not(.sign) { color: var(--ink); }
-.polaroid { margin: 0 0 4px; justify-self: start; background: var(--sheet); padding: 10px 10px 4px; box-shadow: 2px 6px 14px rgba(40,30,10,.16); transform: rotate(-2.5deg); position: relative; }
-.polaroid::before { content: ""; position: absolute; top: -11px; left: 50%; width: 80px; height: 22px; margin-left: -40px; background: var(--tape); transform: rotate(3deg); }
-.polaroid img { display: block; width: 220px; height: 220px; object-fit: cover; }
-.polaroid figcaption { font-family: var(--hand); font-weight: 700; font-size: 1.3rem; text-align: center; padding-top: 2px; }
+.poster { margin: 14px 0 0; max-width: 520px; background: var(--sheet); padding: 8px; box-shadow: 2px 6px 14px rgba(40,30,10,.16); transform: rotate(-1.2deg); position: relative; }
+.poster::before { content: ""; position: absolute; top: -12px; left: 50%; width: 92px; height: 22px; margin-left: -46px; background: var(--tape); transform: rotate(3deg); }
+.poster img { display: block; width: 100%; height: auto; }
 
 footer.site { border-top: 2px solid var(--ink); margin-top: 30px; }
 footer.site .wrap { padding-block: 26px 34px; display: flex; flex-wrap: wrap; gap: 14px 30px; justify-content: space-between; align-items: center; }
@@ -346,14 +345,12 @@ footer.site nav { display: flex; gap: 6px 16px; flex-wrap: wrap; font-family: va
             <li>Share their stories through interviews and articles</li>
             <li>Help more people find a sport and a community to do it with</li>
           </ul>
+          <figure class="poster">
+            <img src="daniel-collage.jpg" alt="Collage of Daniel playing tag rugby, squash, indoor bowls and tennis" width="600" height="640" loading="lazy">
+          </figure>
         </div>
         <div style="display:grid;gap:26px">
           <div class="letter" id="about-me">
-            <!-- Photo: add daniel.jpg to the repo, then remove "hidden" below. -->
-            <figure class="polaroid" hidden>
-              <img src="daniel.jpg" alt="Daniel, founder of Black Sports Directory UK" width="220" height="220" loading="lazy">
-              <figcaption>that's me</figcaption>
-            </figure>
             <h3 style="font-size:1.5rem">A note from the editor</h3>
             <p>I started this directory as a way of encouraging more Black people to get active.</p>
             <p>I absolutely love playing sport. It's given me so much, from finding communities of like-minded people to helping my physical and mental wellbeing. I created the directory to share the power of sport and keep our community active.</p>
