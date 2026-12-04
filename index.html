@@ -146,9 +146,20 @@ ol.steps li::before { content: counter(s); font-family: var(--hand); font-weight
 .letter { background: var(--sheet); padding: 28px 26px; box-shadow: 2px 6px 14px rgba(40,30,10,.10); display: grid; gap: 14px; transform: rotate(.4deg); }
 .letter .sign { font-family: var(--hand); font-size: 2rem; font-weight: 700; }
 .letter p:not(.typed):not(.sign) { color: var(--ink); }
-.poster { margin: 14px 0 0; max-width: 520px; background: var(--sheet); padding: 8px; box-shadow: 2px 6px 14px rgba(40,30,10,.16); transform: rotate(-1.2deg); position: relative; }
-.poster::before { content: ""; position: absolute; top: -12px; left: 50%; width: 92px; height: 22px; margin-left: -46px; background: var(--tape); transform: rotate(3deg); }
+.poster { float: right; width: 44%; margin: 4px -4px 10px 18px; background: var(--sheet); padding: 5px; box-shadow: 2px 5px 12px rgba(40,30,10,.16); transform: rotate(2deg); position: relative; }
+.poster::before { content: ""; position: absolute; top: -9px; left: 50%; width: 60px; height: 18px; margin-left: -30px; background: var(--tape); transform: rotate(-3deg); }
 .poster img { display: block; width: 100%; height: auto; }
+.letter::after { content: ""; display: block; clear: both; }
+.letter { display: block; } .letter > * + * { margin-top: 14px; }
+.stats { border-top: 2px solid var(--ink); border-bottom: 2px solid var(--ink); padding: 14px 0 12px; display: grid; gap: 10px; max-width: 60ch; }
+.stats .hand { font-size: 1.5rem; }
+.stat { display: grid; grid-template-columns: 8.2rem 1fr; gap: 14px; align-items: center; }
+.stat .num { white-space: nowrap; font-family: var(--cut); font-size: 1.75rem; line-height: 1; background: var(--yellow); padding: 6px 8px 8px; text-align: center; box-shadow: 2px 3px 0 rgba(0,0,0,.16); }
+.stat:nth-of-type(2) .num { background: var(--ink); color: #fff; transform: rotate(-1.5deg); }
+.stat:first-of-type .num { transform: rotate(1deg); }
+.stat p { margin: 0; }
+.stats .src { color: var(--pencil); font-size: .82rem; }
+@media (max-width: 560px) { .poster { width: 48%; margin-left: 12px; } .stat { grid-template-columns: 6.4rem 1fr; } .stat .num { font-size: 1.3rem; } }
 
 footer.site { border-top: 2px solid var(--ink); margin-top: 30px; }
 footer.site .wrap { padding-block: 26px 34px; display: flex; flex-wrap: wrap; gap: 14px 30px; justify-content: space-between; align-items: center; }
@@ -339,19 +350,25 @@ footer.site nav { display: flex; gap: 6px 16px; flex-wrap: wrap; font-family: va
         <div style="display:grid;gap:18px">
           <h2 style="font-size:clamp(2.2rem,6vw,3.4rem)"><span class="cut g">About us</span></h2>
           <p class="lede">Black people in the UK are less likely to take part in many sports, and it's often hard to find clubs and groups where you feel at home. Black Sports Directory UK brings those organisations together in one place, so it's easier to find them, join them and support them.</p>
+          <div class="stats">
+            <p class="hand">the numbers</p>
+            <div class="stat"><span class="num">57%</span><p>of Black adults in England are active, compared with <b>65%</b> of all adults.</p></div>
+            <div class="stat"><span class="num">4 in 10</span><p>Black adults don't get the recommended 150 minutes of activity a week.</p></div>
+            <p class="typed src">Source: <a class="textlink" href="https://www.sportengland.org/activelivesapril26" target="_blank" rel="noopener">Sport England, Active Lives Adult Survey</a>, Nov 2024 to Nov 2025.</p>
+          </div>
           <p class="hand" style="color:var(--ink)">what we do</p>
           <ul class="ticks">
             <li>Keep a free, up-to-date directory of Black-led sport organisations</li>
             <li>Share their stories through interviews and articles</li>
             <li>Help more people find a sport and a community to do it with</li>
           </ul>
-          <figure class="poster">
-            <img src="daniel-collage.jpg" alt="Collage of Daniel playing tag rugby, squash, indoor bowls and tennis" width="600" height="640" loading="lazy">
-          </figure>
         </div>
         <div style="display:grid;gap:26px">
           <div class="letter" id="about-me">
             <h3 style="font-size:1.5rem">A note from the editor</h3>
+            <figure class="poster">
+              <img src="daniel-collage.jpg" alt="Collage of Daniel playing tag rugby, squash, indoor bowls and tennis" width="600" height="640" loading="lazy">
+            </figure>
             <p>I started this directory as a way of encouraging more Black people to get active.</p>
             <p>I absolutely love playing sport. It's given me so much, from finding communities of like-minded people to helping my physical and mental wellbeing. I created the directory to share the power of sport and keep our community active.</p>
             <p>If you run a club, coach a team or just want to get moving, I'd love to hear from you.</p>
